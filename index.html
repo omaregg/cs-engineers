@@ -2,58 +2,173 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CS Engineers</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14243A">
+<title>Hurghada University | Computers & AI</title>
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #101B32, #243B63);
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .card {
-            padding: 35px 20px;
-            max-width: 500px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at top left, #e5dcc8, transparent 45%),
+        #f3f0e8;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
 
-        h1 {
-            color: #FFD700;
-            font-size: 35px;
-        }
+.container {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    background: #14243a;
+    color: #fff;
+    padding: 48px 25px;
+    border-radius: 22px;
+    border: 1px solid #c6a66b;
+    box-shadow: 0 20px 55px rgba(20,36,58,.18);
+    position: relative;
+    overflow: hidden;
+}
 
-        p {
-            font-size: 27px;
-            font-weight: bold;
-            line-height: 1.8;
-        }
+.container::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(198,166,107,.16);
+    border-radius: 50%;
+    top: -130px;
+    left: -90px;
+}
 
-        .footer {
-            margin-top: 35px;
-            letter-spacing: 3px;
-            font-size: 14px;
-        }
-    </style>
+.logo {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #c6a66b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    color: #e2c58e;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(27px, 6vw, 34px);
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.university {
+    color: #d9bd8b;
+    font-size: 15px;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    background: #c6a66b;
+    margin: 28px auto;
+}
+
+.faculty {
+    font-size: clamp(20px, 5vw, 25px);
+    line-height: 1.8;
+    margin: 0 0 10px;
+}
+
+.english {
+    color: #d9bd8b;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+    direction: ltr;
+}
+
+.motto {
+    margin-top: 38px;
+    font-size: 19px;
+}
+
+.motto-en {
+    color: #d9bd8b;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    direction: ltr;
+}
+
+.footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(198,166,107,.3);
+    color: #d9bd8b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.footer-ar {
+    margin-top: 7px;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 38px 18px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <div class="card">
-        <h1>CS ENGINEERS</h1>
 
-        <p>
-            حاسبات مهندسين غصب عن أي حد 😉
-        </p>
+<main class="container">
 
-        <div class="footer">
-            WE ARE THE FUTURE
-        </div>
+    <div class="logo">HU</div>
+
+    <h1>جامعة الغردقة</h1>
+    <div class="university">HURGHADA UNIVERSITY</div>
+
+    <div class="line"></div>
+
+    <h2 class="faculty">
+        كلية الحاسبات والذكاء الاصطناعي
+    </h2>
+
+    <div class="english">
+        FACULTY OF COMPUTERS &<br>
+        ARTIFICIAL INTELLIGENCE
     </div>
+
+    <div class="motto">
+        العلم • الابتكار • المستقبل
+    </div>
+
+    <div class="motto-en">
+        KNOWLEDGE • INNOVATION • FUTURE
+    </div>
+
+    <div class="footer">
+        STUDENT PROJECT
+        <div class="footer-ar">مشروع طلابي</div>
+    </div>
+
+</main>
+
 </body>
 </html>
