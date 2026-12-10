@@ -4,171 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#14243A">
-<title>Hurghada University | Computers & AI</title>
+<title>Human Verification | Hurghada University</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background:
-        radial-gradient(circle at top left, #e5dcc8, transparent 45%),
-        #f3f0e8;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top, #123d6b, transparent 55%),
+    linear-gradient(145deg, #06152d, #0b2949);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
 }
 
 .container {
-    width: 100%;
-    max-width: 520px;
-    text-align: center;
-    background: #14243a;
-    color: #fff;
-    padding: 48px 25px;
-    border-radius: 22px;
-    border: 1px solid #c6a66b;
-    box-shadow: 0 20px 55px rgba(20,36,58,.18);
-    position: relative;
-    overflow: hidden;
+  width: 100%;
+  max-width: 470px;
+  text-align: center;
 }
 
-.container::before {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border: 1px solid rgba(198,166,107,.16);
-    border-radius: 50%;
-    top: -130px;
-    left: -90px;
-}
-
-.logo {
-    width: 68px;
-    height: 68px;
-    border: 1px solid #c6a66b;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 28px;
-    color: #e2c58e;
-    font-size: 23px;
-    letter-spacing: 2px;
-}
-
-h1 {
-    font-size: clamp(27px, 6vw, 34px);
-    margin: 0 0 8px;
-    font-weight: 700;
-}
-
-.university {
-    color: #d9bd8b;
-    font-size: 15px;
-    letter-spacing: 2px;
-    direction: ltr;
-}
-
-.line {
-    width: 65px;
-    height: 1px;
-    background: #c6a66b;
-    margin: 28px auto;
+.brand {
+  color: #e5bd70;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
 }
 
 .faculty {
-    font-size: clamp(20px, 5vw, 25px);
-    line-height: 1.8;
-    margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #c5d3e5;
+  margin-bottom: 35px;
 }
 
-.english {
-    color: #d9bd8b;
-    font-size: 12px;
-    line-height: 2;
-    letter-spacing: 1px;
-    direction: ltr;
+.card {
+  background: rgba(255,255,255,0.96);
+  color: #102747;
+  padding: 35px 25px;
+  border-radius: 23px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  border: 1px solid rgba(229,189,112,0.5);
 }
 
-.motto {
-    margin-top: 38px;
-    font-size: 19px;
+.icon {
+  font-size: 55px;
+  margin-bottom: 15px;
 }
 
-.motto-en {
-    color: #d9bd8b;
-    font-size: 11px;
-    letter-spacing: 1px;
-    margin-top: 10px;
-    direction: ltr;
+h1 {
+  font-size: 25px;
+  margin: 10px 0 18px;
+}
+
+.description {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #43546a;
+  margin-bottom: 25px;
+}
+
+button {
+  background: linear-gradient(135deg, #d6a94e, #f0d18b);
+  color: #102747;
+  border: none;
+  border-radius: 12px;
+  padding: 17px 20px;
+  width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(214,169,78,0.35);
 }
 
 .footer {
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(198,166,107,.3);
-    color: #d9bd8b;
-    font-size: 11px;
-    letter-spacing: 2px;
-    direction: ltr;
+  margin-top: 28px;
+  color: #aebfd3;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-.footer-ar {
-    margin-top: 7px;
-    font-size: 12px;
-    letter-spacing: 0;
+#success {
+  display: none;
 }
 
-@media (max-width: 380px) {
-    .container {
-        padding: 38px 18px;
-    }
+#success h1 {
+  color: #168653;
+  font-size: 29px;
+}
+
+#success .description {
+  color: #102747;
+  font-weight: bold;
+  font-size: 21px;
+}
+
+#success .main-message {
+  color: #102747;
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+#success .icon {
+  animation: pop 0.7s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  font-size: 22px;
+  animation: fall 3s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<main class="container">
+<div class="container">
 
-    <div class="logo">HU</div>
+  <div class="brand">HURGHADA UNIVERSITY</div>
+  <div class="faculty">
+    FACULTY OF COMPUTERS & ARTIFICIAL INTELLIGENCE
+  </div>
 
-    <h1>جامعة الغردقة</h1>
-    <div class="university">HURGHADA UNIVERSITY</div>
+  <div class="card" id="verification">
 
-    <div class="line"></div>
+    <div class="icon">🤖</div>
 
-    <h2 class="faculty">
-        كلية الحاسبات والذكاء الاصطناعي
-    </h2>
+    <h1>اختبار التحقق البشري</h1>
 
-    <div class="english">
-        FACULTY OF COMPUTERS &<br>
-        ARTIFICIAL INTELLIGENCE
+    <div class="description">
+      بما إننا في كلية الذكاء الاصطناعي،
+      لازم نتأكد إنك إنسان! 😄
     </div>
 
-    <div class="motto">
-        العلم • الابتكار • المستقبل
+    <button onclick="verify()">
+      اضغط هنا لو مش روبوت
+    </button>
+
+  </div>
+
+  <div class="card" id="success">
+
+    <div class="icon">🎉</div>
+
+    <h1>مبروك!</h1>
+
+    <div class="description">
+      عديت اختبار الذكاء الاصطناعي بنجاح!
     </div>
 
-    <div class="motto-en">
-        KNOWLEDGE • INNOVATION • FUTURE
+    <div class="main-message">
+      شاطر 👏<br>
+      ركز بقى في البريزنتيشن 😉
     </div>
 
-    <div class="footer">
-        STUDENT PROJECT
-        <div class="footer-ar">مشروع طلابي</div>
-    </div>
+  </div>
 
-</main>
+  <div class="footer">
+    KNOWLEDGE • INNOVATION • FUTURE
+  </div>
+
+</div>
+
+<script>
+function verify() {
+  document.getElementById("verification").style.display = "none";
+  document.getElementById("success").style.display = "block";
+
+  const emojis = ["🎉", "✨", "🎊", "⭐", "👏"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+</script>
 
 </body>
 </html>
